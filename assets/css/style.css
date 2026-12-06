@@ -79,11 +79,11 @@ body {
 .theme-toggle .icon-sun,
 .theme-toggle .icon-moon { display: none; }
 
-[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
-[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+/* dark: show sun (click to go light) */
+[data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
 
-:root .theme-toggle .icon-moon { display: none; }
-:root .theme-toggle .icon-sun { display: inline; }
+/* light: show moon (click to go dark) */
+[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
 
 /* ---- header ---- */
 
