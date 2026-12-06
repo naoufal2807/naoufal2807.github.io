@@ -2,10 +2,17 @@
 layout: default
 title: Home
 ---
-<h1>Naoufal Saadi</h1>
-<p class="tagline">AI engineer. I work on LLMs the way a builder works on a material: I try things, break them, and keep what holds up. Usually with a coffee nearby.</p>
+<div class="hero">
+  <h1>Naoufal Saadi</h1>
+  <span class="coffee-mark">~ usually with a coffee nearby</span>
+  <p class="tagline">I work on LLMs the way a builder works on a material — I try things, break them, and keep what holds up. The fun part is finding the <em>unexpected use</em> of a model, like a system that turns a messy document into something a team can actually act on.</p>
+</div>
 
-<h2>Posts</h2>
+<div class="notebook-margin">
+  <p>Notes on building agents that handle real data, real users, and real permissions — from someone who thinks security is a feature, not a patch.</p>
+</div>
+
+<h2><span class="section-num">//</span> Recent notes</h2>
 <ul class="post-list">
   {% for post in site.posts %}
   <li>
@@ -15,3 +22,27 @@ title: Home
   </li>
   {% endfor %}
 </ul>
+
+<h2><span class="section-num">//</span> Things I've built</h2>
+<div class="projects-grid">
+  <div class="project-card">
+    <h3>Agent Authorization Layer</h3>
+    <p>Per-user permission system for LLM agents handling financial documents. Each agent can only do what its user is allowed to.</p>
+    <span class="tag">effyis &middot; production</span>
+  </div>
+  <div class="project-card">
+    <h3>Multi-Agent Query Framework</h3>
+    <p>LangChain agents querying BigQuery on each user's own Google credentials. The agent never sees more than its user can.</p>
+    <span class="tag">intelcia &middot; langchain</span>
+  </div>
+  <div class="project-card">
+    <h3>RAG for Industrial Docs</h3>
+    <p>Retrieval system with FAISS + ChromaDB for messy technical documents. Metadata enrichment brought precision up 25%.</p>
+    <span class="tag">3d smartfactory &middot; rag</span>
+  </div>
+  <div class="project-card">
+    <h3>LexiQL</h3>
+    <p>Natural language to SQL — ask a question, get a query. Built for people who think in problems, not in joins.</p>
+    <span class="tag">side project &middot; nl2sql</span>
+  </div>
+</div>
