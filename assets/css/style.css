@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
 
+/* ---- dark mode (default) ---- */
 :root {
   --bg: #0f0e13;
   --bg-raised: #1a1820;
@@ -7,18 +8,33 @@
   --text: #ede8df;
   --text-muted: #9a918a;
   --text-muted2: #7a7068;
-  --accent: #8b6cc7;
-  --accent-soft: #a78bda;
   --teal: #5aada0;
   --teal-dark: #3d8a7e;
   --coffee: #c09060;
   --coffee-soft: #d4a87a;
   --border: #2a2530;
   --border-warm: #3a2f35;
+  --tag-bg: rgba(90, 173, 160, 0.1);
   --max-width: 720px;
   --font-hand: 'Caveat', cursive;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ---- light mode ---- */
+[data-theme="light"] {
+  --bg: #faf6f0;
+  --bg-raised: #f0ebe3;
+  --bg-warm: #ece6dc;
+  --text: #2a2420;
+  --text-muted: #6b5f55;
+  --text-muted2: #8a7e74;
+  --teal: #3d8a7e;
+  --teal-dark: #2d6b60;
+  --coffee: #9a7040;
+  --coffee-soft: #7a5830;
+  --border: #d8d0c4;
+  --border-warm: #c8bfb2;
+  --tag-bg: rgba(61, 138, 126, 0.1);
 }
 
 * { box-sizing: border-box; }
@@ -28,11 +44,12 @@ html { background: var(--bg); }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body);
+  font-family: var(--font-hand);
   line-height: 1.75;
   margin: 0;
   padding: 0;
-  font-size: 16px;
+  font-size: 20px;
+  transition: background 0.3s, color 0.3s;
 }
 
 .wrap {
@@ -40,6 +57,33 @@ body {
   margin: 0 auto;
   padding: 48px 24px 80px;
 }
+
+/* ---- theme toggle ---- */
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--border-warm);
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 18px;
+  line-height: 1;
+  transition: border-color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle:hover { border-color: var(--coffee); }
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon { display: none; }
+
+[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
+[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+
+:root .theme-toggle .icon-moon { display: none; }
+:root .theme-toggle .icon-sun { display: inline; }
 
 /* ---- header ---- */
 
@@ -56,19 +100,23 @@ header.site-header a.brand {
   color: var(--coffee-soft);
   text-decoration: none;
   font-family: var(--font-hand);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.01em;
+}
+
+header.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 header.site-header nav a {
   color: var(--text-muted);
   text-decoration: none;
-  margin-left: 24px;
-  font-size: 13px;
-  font-family: var(--font-mono);
-  letter-spacing: 0.03em;
-  text-transform: lowercase;
+  font-size: 18px;
+  font-family: var(--font-hand);
+  font-weight: 500;
 }
 
 header.site-header nav a:hover { color: var(--teal); }
@@ -83,7 +131,7 @@ header.site-header nav a:hover { color: var(--teal); }
 
 .hero h1 {
   font-family: var(--font-hand);
-  font-size: 52px;
+  font-size: 56px;
   font-weight: 700;
   color: var(--text);
   margin: 0 0 4px;
@@ -92,7 +140,7 @@ header.site-header nav a:hover { color: var(--teal); }
 
 .hero .coffee-mark {
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 22px;
   color: var(--coffee);
   margin-bottom: 20px;
   display: block;
@@ -100,14 +148,15 @@ header.site-header nav a:hover { color: var(--teal); }
 
 .hero .tagline {
   color: var(--text-muted);
-  font-size: 17px;
-  line-height: 1.8;
+  font-size: 21px;
+  font-family: var(--font-hand);
+  line-height: 1.6;
   margin: 0;
-  max-width: 580px;
+  max-width: 600px;
 }
 
 .hero .tagline em {
-  color: var(--accent-soft);
+  color: var(--teal);
   font-style: normal;
 }
 
@@ -115,7 +164,7 @@ header.site-header nav a:hover { color: var(--teal); }
 
 h1 {
   font-family: var(--font-hand);
-  font-size: 40px;
+  font-size: 44px;
   font-weight: 700;
   margin: 0 0 8px;
   line-height: 1.15;
@@ -123,27 +172,31 @@ h1 {
 
 h2 {
   font-family: var(--font-hand);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 600;
   color: var(--coffee-soft);
   margin: 48px 0 16px;
 }
 
 h2 .section-num {
-  color: var(--accent);
+  color: var(--teal);
   margin-right: 8px;
-  font-size: 24px;
+  font-size: 26px;
 }
 
 h3 {
   font-family: var(--font-hand);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 600;
   color: var(--teal);
   margin: 32px 0 12px;
 }
 
-p { color: var(--text); }
+p {
+  color: var(--text);
+  font-family: var(--font-hand);
+  font-size: 20px;
+}
 
 /* ---- post list ---- */
 
@@ -158,16 +211,16 @@ p { color: var(--text); }
   color: var(--text);
   text-decoration: none;
   font-family: var(--font-hand);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.post-list a:hover { color: var(--accent-soft); }
+.post-list a:hover { color: var(--teal); }
 
 .post-meta {
   color: var(--text-muted2);
-  font-size: 12px;
+  font-size: 13px;
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
   margin-top: 6px;
@@ -175,12 +228,13 @@ p { color: var(--text); }
 
 .post-excerpt {
   color: var(--text-muted);
-  font-size: 15px;
+  font-family: var(--font-hand);
+  font-size: 19px;
   margin-top: 8px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
-/* ---- notebook accent: a subtle "margin line" on the left ---- */
+/* ---- notebook accent ---- */
 
 .notebook-margin {
   border-left: 2px solid var(--coffee);
@@ -191,7 +245,7 @@ p { color: var(--text); }
 .notebook-margin p {
   color: var(--text-muted);
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.6;
 }
 
@@ -209,31 +263,32 @@ p { color: var(--text); }
   border: 1px solid var(--border-warm);
   border-radius: 8px;
   padding: 20px;
-  transition: border-color 0.2s;
+  transition: border-color 0.3s;
 }
 
-.project-card:hover { border-color: var(--accent); }
+.project-card:hover { border-color: var(--teal); }
 
 .project-card h3 {
   font-family: var(--font-hand);
-  font-size: 22px;
+  font-size: 24px;
   color: var(--teal);
   margin: 0 0 6px;
 }
 
 .project-card p {
   color: var(--text-muted);
-  font-size: 14px;
+  font-family: var(--font-hand);
+  font-size: 18px;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .project-card .tag {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--accent);
-  background: rgba(139, 108, 199, 0.1);
+  color: var(--teal);
+  background: var(--tag-bg);
   padding: 2px 8px;
   border-radius: 4px;
   margin-top: 10px;
@@ -249,8 +304,9 @@ article.post .post-meta { margin-bottom: 32px; }
 
 article.post p,
 article.post li {
-  font-size: 16px;
-  line-height: 1.8;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  line-height: 1.7;
 }
 
 article.post code {
@@ -267,7 +323,7 @@ article.post pre {
   padding: 16px 20px;
   border-radius: 8px;
   overflow-x: auto;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--teal);
 }
 
 article.post pre code {
@@ -276,8 +332,8 @@ article.post pre code {
   color: var(--text);
 }
 
-article.post a { color: var(--accent-soft); }
-article.post a:hover { color: var(--teal); }
+article.post a { color: var(--teal); }
+article.post a:hover { color: var(--coffee); }
 
 article.post blockquote {
   border-left: 3px solid var(--coffee);
@@ -285,11 +341,11 @@ article.post blockquote {
   margin: 24px 0;
   color: var(--text-muted);
   font-family: var(--font-hand);
-  font-size: 20px;
+  font-size: 22px;
 }
 
-a { color: var(--accent-soft); }
-a:hover { color: var(--teal); }
+a { color: var(--teal); }
+a:hover { color: var(--coffee); }
 
 /* ---- footer ---- */
 
@@ -298,11 +354,10 @@ footer.site-footer {
   padding-top: 20px;
   border-top: 2px solid var(--border-warm);
   color: var(--text-muted2);
-  font-size: 12px;
-  font-family: var(--font-mono);
+  font-size: 16px;
+  font-family: var(--font-hand);
   display: flex;
   justify-content: space-between;
-  letter-spacing: 0.03em;
 }
 
 footer.site-footer a {
@@ -317,8 +372,9 @@ footer.site-footer a:hover { color: var(--coffee); }
 
 @media (max-width: 600px) {
   header.site-header { flex-direction: column; align-items: flex-start; gap: 12px; }
-  header.site-header nav a { margin-left: 0; margin-right: 20px; }
-  .hero h1 { font-size: 38px; }
+  header.site-header nav { gap: 12px; }
+  header.site-header nav a { margin-left: 0; }
+  .hero h1 { font-size: 40px; }
   .projects-grid { grid-template-columns: 1fr; }
-  h1 { font-size: 32px; }
+  h1 { font-size: 34px; }
 }
