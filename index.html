@@ -1,0 +1,17 @@
+---
+layout: default
+title: Home
+---
+<h1>Naoufal Saadi</h1>
+<p class="tagline">AI engineer. I work on LLMs the way a builder works on a material: I try things, break them, and keep what holds up. Usually with a coffee nearby.</p>
+
+<h2>Posts</h2>
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <div class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</div>
+    {% if post.excerpt %}<div class="post-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

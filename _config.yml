@@ -1,0 +1,20 @@
+title: Naoufal Saadi
+description: AI engineer — notes on LLM agents, RAG, and building things that run in production.
+baseurl: ""
+url: "https://naoufal2807.github.io"
+author: Naoufal Saadi
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
